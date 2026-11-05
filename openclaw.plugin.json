@@ -1,6 +1,6 @@
 {
   "id": "proxy-aiops",
-  "name": "Proxy AIops",
+  "name": "Traefik / Caddy / HAProxy Operations",
   "description": "Governed Traefik + Caddy + HAProxy ops: routes, upstreams, certs, 5xx RCA. 28 tools.",
   "skills": [
     "./skills"

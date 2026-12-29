@@ -168,13 +168,32 @@ class ProxyConnection:
                 status_code=resp.status_code,
                 path=path,
             )
-        if not resp.content:
+        if method == "GET" and path == "/metrics":
+            if not resp.text.strip() or resp.text.lstrip().startswith("<"):
+                raise ProxyApiError(
+                    "Expected metrics text.", status_code=resp.status_code, path=path,
+                )
+            return resp.text
+        read = method.upper() == "GET"
+        if not resp.content and not read:
             return {}
         try:
-            return resp.json()
-        except ValueError:
-            # the /metrics text endpoint (and other text endpoints) are not JSON.
-            return resp.text
+            data = resp.json() if resp.content else None
+        except (ValueError, RecursionError):
+            if not read:
+                raise httpx.RemoteProtocolError(
+                    "Invalid write response. Verify the operation before retrying."
+                ) from None
+            raise ProxyApiError(
+                "Invalid JSON response. Check the API endpoint and any proxy or login page.",
+                status_code=resp.status_code, path=path,
+            ) from None
+        if data is None and read:
+            raise ProxyApiError(
+                "Expected JSON data, received an empty or null response.",
+                status_code=resp.status_code, path=path,
+            )
+        return data
 
     def get(self, path: str, **kwargs: Any) -> Any:
         return self._request("GET", path, **kwargs)

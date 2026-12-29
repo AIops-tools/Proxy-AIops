@@ -544,7 +544,7 @@ wheels = [
 
 [[package]]
 name = "proxy-aiops"
-version = "0.13.4"
+version = "0.13.5"
 source = { editable = "." }
 dependencies = [
     { name = "cryptography" },

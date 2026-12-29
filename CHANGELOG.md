@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.13.5 — 2026-12-29
+
+- Reject empty, null or undecodable JSON reads with an explicit API error. Keep legitimate empty write acknowledgements.
+- Route malformed nonempty write responses through the existing uncertain-outcome path.
+- Preserve metrics text and reject unreadable inventory responses.
+
 ## v0.13.4 — 2026-12-29
 
 - Declare sensitive configuration/query bodies and values at the MCP and applicable direct CLI audit call sites; new audit parameters use the existing redactor. Raw input still reaches the operation unchanged.

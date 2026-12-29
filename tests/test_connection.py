@@ -110,9 +110,10 @@ def test_non_json_body_falls_back_to_text():
 
 
 @pytest.mark.unit
-def test_empty_body_returns_empty_dict():
+def test_empty_body_raises():
     conn = _conn(_FakeResp(204, content=b""))
-    assert conn.get("/x") == {}
+    with pytest.raises(ProxyApiError):
+        conn.get("/x")
 
 
 @pytest.mark.unit

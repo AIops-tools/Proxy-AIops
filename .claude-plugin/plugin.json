@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "proxy-aiops",
   "displayName": "Traefik / Caddy / HAProxy Operations",
-  "version": "0.13.4",
+  "version": "0.13.5",
   "description": "Governed Traefik + Caddy + HAProxy ops: routes, upstreams, certs, 5xx RCA. 28 tools.",
   "author": {
     "name": "Wei Zhou",

@@ -155,7 +155,9 @@ def double_confirm(action: str, resource: str) -> None:
     )
 
 
-def audited(fn: Callable) -> Callable:
+def audited(
+    fn: Callable | None = None, *, sensitive_params: list[str] | None = None,
+) -> Callable:
     """Audit a CLI command that reaches the engine without calling an MCP tool.
 
     MCP tools write their audit row through ``@governed_tool``; a CLI command that
@@ -166,6 +168,9 @@ def audited(fn: Callable) -> Callable:
     ``ok``, a non-zero code ``error``, and the exit is re-raised unchanged. Any other
     exception is audited ``error`` and propagates to ``cli_errors`` as before.
     """
+    if fn is None:
+        return functools.partial(audited, sensitive_params=sensitive_params)
+
     import functools as _functools
 
     from proxy_aiops.governance import governed_tool
@@ -182,7 +187,7 @@ def audited(fn: Callable) -> Callable:
             return outcome
         return None
 
-    governed = governed_tool(risk_level="low")(body)
+    governed = governed_tool(risk_level="low", sensitive_params=sensitive_params)(body)
 
     @_functools.wraps(fn)
     def wrapper(*args: Any, **kwargs: Any) -> Any:

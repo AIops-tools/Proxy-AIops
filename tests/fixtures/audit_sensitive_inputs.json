@@ -1,0 +1,63 @@
+{
+  "mcp": [
+    {
+      "module": "writes",
+      "function": "load_config",
+      "operation": "load_config",
+      "field": "config",
+      "kwargs": {
+        "config": {
+          "apps": {
+            "http": {
+              "headers": {
+                "Authorization": "Bearer __PRIVATE_INPUT__"
+              }
+            }
+          }
+        }
+      },
+      "guards": [
+        "guard_load_config"
+      ]
+    },
+    {
+      "module": "writes",
+      "function": "set_config_value",
+      "operation": "set_config_value",
+      "field": "value",
+      "kwargs": {
+        "path": "apps/http/servers/srv0/routes/0/handle/0/headers",
+        "value": {
+          "Authorization": [
+            "Bearer __PRIVATE_INPUT__"
+          ]
+        }
+      },
+      "guards": [
+        "guard_set_config_value"
+      ]
+    },
+    {
+      "module": "configread",
+      "function": "search_config",
+      "operation": "search_config",
+      "field": "query",
+      "kwargs": {
+        "query": "__PRIVATE_INPUT__"
+      },
+      "guards": []
+    }
+  ],
+  "cli": [
+    {
+      "module": "configcmd",
+      "function": "config_search",
+      "field": "query",
+      "kwargs": {
+        "query": "__PRIVATE_INPUT__"
+      },
+      "ops_module": "configread",
+      "operation": "search_config"
+    }
+  ]
+}

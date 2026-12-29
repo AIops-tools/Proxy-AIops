@@ -128,7 +128,7 @@ def _server_weight_undo(params: dict[str, Any], result: Any) -> Optional[dict]:
 
 
 @mcp.tool()
-@governed_tool(risk_level="medium", undo=_set_config_undo)
+@governed_tool(risk_level="medium", undo=_set_config_undo, sensitive_params=["value"])
 @tool_errors("dict")
 def set_config_value(
     path: str,
@@ -203,7 +203,7 @@ def delete_config_path(
 
 
 @mcp.tool()
-@governed_tool(risk_level="high", undo=_load_config_undo)
+@governed_tool(risk_level="high", undo=_load_config_undo, sensitive_params=["config"])
 @tool_errors("dict")
 def load_config(
     config: dict,

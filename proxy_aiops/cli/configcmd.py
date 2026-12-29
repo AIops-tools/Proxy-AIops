@@ -45,7 +45,7 @@ def config_snapshot(target: TargetOption = None) -> None:
 
 @config_app.command("search")
 @cli_errors
-@audited
+@audited(sensitive_params=["query"])
 def config_search(
     query: Annotated[str, typer.Argument(help="Substring to find in keys/values")],
     target: TargetOption = None,

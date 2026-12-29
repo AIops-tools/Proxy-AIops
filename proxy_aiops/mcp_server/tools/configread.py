@@ -22,7 +22,7 @@ def config_snapshot(target: Optional[str] = None) -> dict:
 
 
 @mcp.tool()
-@governed_tool(risk_level="low")
+@governed_tool(risk_level="low", sensitive_params=["query"])
 @tool_errors("dict")
 def search_config(query: str, target: Optional[str] = None) -> dict:
     """[READ] Search the config tree for a string; returns matching config

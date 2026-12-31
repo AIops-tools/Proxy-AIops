@@ -5,7 +5,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "proxy-aiops==0.13.5",
+        "proxy-aiops==0.13.6",
         "proxy-aiops-mcp"
       ]
     }

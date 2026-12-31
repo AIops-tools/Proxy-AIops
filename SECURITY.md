@@ -66,7 +66,7 @@ dot-segments (`.` / `..`) rejected outright, so an agent-supplied path can
 never escape the `/config/` tree.
 
 ### SSL/TLS Verification
-`verify_ssl` defaults to true; disable only for self-signed lab certificates.
+`verify_ssl` defaults to true; trust the issuing CA and keep verification enabled.
 The certificate expiry probe intentionally skips chain verification (it reads
 expiry off whatever leaf is served, including an expired one) — it never trusts
 or transmits anything over that connection.

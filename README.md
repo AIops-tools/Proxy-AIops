@@ -172,18 +172,23 @@ proxy-aiops mcp                      # or: proxy-aiops-mcp
   "mcpServers": {
     "proxy-aiops": {
       "command": "uvx",
-      "args": ["--from", "proxy-aiops", "proxy-aiops-mcp"],
-      "env": { "PROXY_AIOPS_MASTER_PASSWORD": "your-master-password" }
+      "args": [
+        "--from",
+        "proxy-aiops==0.13.6",
+        "proxy-aiops-mcp"
+      ]
     }
   }
 }
 ```
 
-> **Env-block caveat**: the `env` block is only needed when a credential is
-> stored (haproxy always; traefik/caddy only behind Basic auth). MCP clients do
-> **not** inherit your shell profile — set `PROXY_AIOPS_MASTER_PASSWORD` (and
-> `PROXY_AIOPS_CONFIG` / `PROXY_AIOPS_HOME` if you relocated them) explicitly in
-> the client config, or the server cannot unlock `secrets.enc`.
+If the server needs to unlock `secrets.enc`, inject `PROXY_AIOPS_MASTER_PASSWORD`
+at launch from a secret manager or a protected launcher. Check that the MCP
+client passes it to the server. Keep the value out of client JSON, shell
+history and logs. Restrict access to the process environment and its children.
+Client settings, legacy files and backups can contain plaintext even when
+the store is encrypted. Rotate exposed credentials and secure or remove old copies.
+
 
 ## Configuration
 
@@ -193,14 +198,15 @@ proxy-aiops mcp                      # or: proxy-aiops-mcp
 targets:
   - name: edge1
     platform: traefik        # traefik | caddy | haproxy
-    base_url: http://192.0.2.10:8080
+    base_url: https://192.0.2.10:8080
     verify_ssl: true
   - name: caddy1
     platform: caddy
-    base_url: http://127.0.0.1:2019
+    base_url: http://127.0.0.1:2019  # token-free loopback only
   - name: lb1
     platform: haproxy
-    base_url: http://192.0.2.20:5555
+    base_url: https://192.0.2.20:5555
+    verify_ssl: true
     username: dpapi          # Data Plane API user
 ```
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.6 — 2026-12-31
+
+- Explain how to inject the master password at launch and protect process environments, legacy files and backups. Use HTTPS for remote management APIs and restrict plaintext examples to unauthenticated loopback.
+- Documentation and release metadata only. Runtime behavior and governance are unchanged.
+
 ## v0.13.5 — 2026-12-29
 
 - Reject empty, null or undecodable JSON reads with an explicit API error. Keep legitimate empty write acknowledgements.
